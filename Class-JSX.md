@@ -7,8 +7,8 @@ JSX is the principal class to manage the XML file.
 
 ## Constructs
 * [JSX()](#jsx)
-* [JSX(String filePath)](#)
-* [JSX(Document document)](#)
+* [JSX(String filePath)](#jsx-string-filepath)
+* [JSX(Document document)](#jsx-document-document)
 
 ***
 
@@ -55,7 +55,7 @@ This construct set the XML document to work on.
 ## Methods
 
 * [**Static**](#static)
-  * []()
+  * [Document createDocument(String pathFile](#document-createdocument-string-pathfile)
   * []()
   * []()
   * []()
@@ -236,7 +236,7 @@ Return true if _JSX-Lock_ is active, false otherwise.
 > ```java
 > JSX jsx = new JSX("path/to/file.xml");
 > if (jsx.isLock()) {
-> \t//your code
+>	//your code
 > }
 > ```
 
@@ -293,7 +293,7 @@ Return true if _autoflush_ is active, false otherwise.
 > ```java
 > JSX jsx = new JSX("path/to/file.xml");
 > if (jsx.isAutoFlush()) {
-> \t//your code
+>	//your code
 > }
 > ```
 
@@ -312,32 +312,195 @@ This method can enable or disable _autoflush_.
 
 #### `boolean isValidating())`
 
-This method get the path of XML file.
-> Default _null_
+This method check if the validating is active.
+> Default _false_
 
 **Return:**  
-Return the path of XML file.
+Return true if the validating is active, false otherwise.
 
 > Example:
 > ```java
 > JSX jogger = new JSX("path/to/file.xml");
 > if (jsx.isValidating()) {
-> \t//your code
+>	//your code
 > }
 > ```
 
 #### `void setValidating(boolean validating)`
 
-This method set the path of XML file.
+This method can enable or disable the validation of XML file.
 
 **Parameters:**
-* **filePath**, path of XML file
+* **validating**, true for active it, false otherwise
 
 > Example:
 > ```java
 > JSX jsx = new JSX("path/to/file.xml");
 > jsx.setValidating(true);
 > ```
+
+#### `boolean isFeatValidation())`
+
+This method check if the feature validation is active.
+> Default _false_
+
+**Return:**  
+Return true if the feature validation is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> if (jsx.isFeatValidation()) {
+>	//your code
+> }
+> ```
+
+#### `void setFeatValidation(boolean featValidation)`
+
+This method can enable or disable the feature validation.
+
+**Parameters:**
+* **featValidation**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFeatValidation(true);
+> ```
+
+#### `boolean isValidating())`
+
+This method check if the validating is active.
+> Default _false_
+
+**Return:**  
+Return true if Jogger-Lock is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> if (jsx.isValidating()) {
+>	//your code
+> }
+> ```
+
+#### `void setValidating(boolean validating)`
+
+This method can enable or disable the validating of XML file.
+
+**Parameters:**
+* **validating**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setValidating(true);
+> ```
+
+#### `boolean isValidating())`
+
+This method check if the validating is active.
+> Default _false_
+
+**Return:**  
+Return true if Jogger-Lock is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> if (jsx.isValidating()) {
+>	//your code
+> }
+> ```
+
+#### `void setValidating(boolean validating)`
+
+This method can enable or disable path of XML file.
+
+**Parameters:**
+* **validating**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setValidating(true);
+> ```
+
+#### `boolean isValidating())`
+
+This method check if the validating is active.
+> Default _false_
+
+**Return:**  
+Return true if Jogger-Lock is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> if (jsx.isValidating()) {
+>	//your code
+> }
+> ```
+
+#### `void setValidating(boolean validating)`
+
+This method can enable or disable the path of XML file.
+
+**Parameters:**
+* **validating**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setValidating(true);
+> ```
+
+#### `boolean isValidating())`
+
+This method check if the validating is active.
+> Default _false_
+
+**Return:**  
+Return true if Jogger-Lock is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> if (jsx.isValidating()) {
+>	//your code
+> }
+> ```
+
+#### `void setValidating(boolean validating)`
+
+This method can enable or disable the path of XML file.
+
+**Parameters:**
+* **validating**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setValidating(true);
+> ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### `String getFilePath()`
 
@@ -595,7 +758,7 @@ Return true if _Jogger-Lock_ is active, false otherwise.
 > Jogger jogger = new Jogger();
 > jogger.setLock(true);
 > if (jogger.isLock()) {
-> \t//your code
+>	//your code
 > }
 > ```
 
