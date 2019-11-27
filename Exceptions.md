@@ -10,7 +10,7 @@
 > File [JSXException.java](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception/JSXException.java)
 
 
-This exception is raised for generic JSX exception.
+This exception is thrown for generic JSX exception.
 
 ***
 
@@ -19,7 +19,7 @@ This exception is raised for generic JSX exception.
 > Package [exception](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception)  
 > File [JSXLockException.java](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception/JSXLockException.java)
 
-This exception is raised if _JSX-Lock_ failed.
+This exception is thrown if _JSX-Lock_ failed.
 
 ***
 
@@ -28,6 +28,6 @@ This exception is raised if _JSX-Lock_ failed.
 > Package [exception](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception)  
 > File [XMLException.java](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception/XMLException.java)
 
-This exception is raised in case of errors while working on XML document.
+This exception is thrown in case of errors while working on XML document.
 
 ***

@@ -12,7 +12,7 @@ of the class [JSX](https://github.com/d3v4s/jsx/wiki/Class-JSX).
 Automatically the write and read methods, check if the XML file is
 locked, and if the file is free then lock it and start with the operation.
 
-The method `tryLock()` raise the [JSXLockException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxlockexception),
+The method `tryLock()` throws the [JSXLockException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxlockexception),
 if the timeout expire.
 
 > Example:

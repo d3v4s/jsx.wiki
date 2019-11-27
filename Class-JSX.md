@@ -30,7 +30,7 @@ This construct set the file path of XML document to be load.
 * **filePath**, path to XML file
 
 **Exceptions:**
-* **JSXLockException**, exception raised if _JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -55,11 +55,13 @@ This construct set the XML document to work on.
 ## Methods
 
 * [**Static**](#static)
-  * [Document createDocument(String pathFile](#document-createdocument-string-pathfile)
+  * [Document createDocument(String pathFile](#document-createdocumentstring-pathfile)
+  * [Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)](#document-createdocumentstring-pathfile-boolean-validating-boolean-namespaceaware-boolean-featvalidation-boolean-featnamespaces-boolean-featloaddtdgramm-boolean-featloadextdtd)
   * []()
   * []()
   * []()
-  * []()
+
+
 
 ***
 
@@ -96,7 +98,7 @@ Return an object `org.w3c.dom.Document` that rapresents the XML file.
 * **pathFile**, path to XML file
 
 **Exceptions:**
-* **XMLException**, exception raised the document creation return a error.
+* **XMLException**, exception thrown the document creation return a error.
 
 > Example:
 > ```java
@@ -121,7 +123,7 @@ Return an object `org.w3c.dom.Document` that rapresents the XML file.
 * **featLoadExtDTD**, activate feature load ext DTD
 
 **Exceptions:**
-* **XMLException**, exception raised the document creation return a error.
+* **XMLException**, exception thrown the document creation return a error.
 
 > Example:
 > ```java
@@ -156,7 +158,7 @@ This method remove the blank lines on XML document.
 * **document**, XML document. Class `org.w3c.dom.Document`
 
 **Exceptions:**
-* **JSXException**, exception raised if the operation return a error.
+* **JSXException**, exception thrown if the operation return a error.
 
 > Example:
 > ```java
@@ -310,9 +312,10 @@ This method can enable or disable _autoflush_.
 > jsx.setAutoFlush(true);
 > ```
 
-#### `boolean isValidating())`
+#### `boolean isValidating()`
 
 This method check if the validating is active.
+For `javax.xml.parsers.DocumentBuilderFactory` object.
 > Default _false_
 
 **Return:**  
@@ -328,7 +331,8 @@ Return true if the validating is active, false otherwise.
 
 #### `void setValidating(boolean validating)`
 
-This method can enable or disable the validation of XML file.
+This method can enable or disable the validation of XML file.  
+It passed at `setValidating(validating)` method of `javax.xml.parsers.DocumentBuilderFactory` object.
 
 **Parameters:**
 * **validating**, true for active it, false otherwise
@@ -339,9 +343,41 @@ This method can enable or disable the validation of XML file.
 > jsx.setValidating(true);
 > ```
 
-#### `boolean isFeatValidation())`
+#### `boolean isNamespaceAware()`
+
+This method check if the namespace aware is active.
+For `javax.xml.parsers.DocumentBuilderFactory` object.
+> Default _false_
+
+**Return:**  
+Return true if namespace aware is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> if (jsx.isNamespaceAware()) {
+>	//your code
+> }
+> ```
+
+#### `void setNamespaceAware(boolean namespaceAware)`
+
+This method can enable or disable the namespace aware.  
+It passed at `setNamespaceAware(namespaceAware)` method of `javax.xml.parsers.DocumentBuilderFactory` object.
+
+**Parameters:**
+* **namespaceAware**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setNamespaceAware(true);
+> ```
+
+#### `boolean isFeatValidation()`
 
 This method check if the feature validation is active.
+For `javax.xml.parsers.DocumentBuilderFactory` object.
 > Default _false_
 
 **Return:**  
@@ -349,7 +385,7 @@ Return true if the feature validation is active, false otherwise.
 
 > Example:
 > ```java
-> JSX jogger = new JSX("path/to/file.xml");
+> JSX jsx = new JSX("path/to/file.xml");
 > if (jsx.isFeatValidation()) {
 >	//your code
 > }
@@ -357,7 +393,8 @@ Return true if the feature validation is active, false otherwise.
 
 #### `void setFeatValidation(boolean featValidation)`
 
-This method can enable or disable the feature validation.
+This method can enable or disable the feature validation.  
+Feature _http://xml.org/sax/features/validation_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
 
 **Parameters:**
 * **featValidation**, true for active it, false otherwise
@@ -368,25 +405,86 @@ This method can enable or disable the feature validation.
 > jsx.setFeatValidation(true);
 > ```
 
-#### `boolean isValidating())`
+#### `boolean isFeatNamespaces()`
 
-This method check if the validating is active.
+This method check if the feature namespaces is active.
 > Default _false_
 
 **Return:**  
-Return true if Jogger-Lock is active, false otherwise.
+Return true if feature namespaces is active, false otherwise.
 
 > Example:
 > ```java
 > JSX jogger = new JSX("path/to/file.xml");
-> if (jsx.isValidating()) {
+> if (jsx.isFeatNamespaces()) {
 >	//your code
 > }
 > ```
 
-#### `void setValidating(boolean validating)`
+#### `void setFeatNamespaces(boolean featNamespaces)`
 
-This method can enable or disable the validating of XML file.
+This method can enable or disable the feature namespaces.  
+Feature _http://xml.org/sax/features/namespaces_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
+
+**Parameters:**
+* **featNamespaces**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFeatNamespaces(true);
+> ```
+
+#### `boolean isFeatLoadDTDGramm()`
+
+This method check if the feature load DTD gramm is active.
+> Default _false_
+
+**Return:**  
+Return true if the feature load DTD gramm is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.isFeatLoadDTDGramm()) {
+>	//your code
+> }
+> ```
+
+#### `void setFeatLoadDTDGramm(boolean featLoadDTDGramm)`
+
+This method can enable or disable the feature load DTD gramm.  
+Feature _http://apache.org/xml/features/nonvalidating/load-dtd-grammar_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
+
+**Parameters:**
+* **featLoadDTDGramm**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFeatLoadDTDGramm(true);
+> ```
+
+#### `boolean isFeatLoadExtDTD()`
+
+This method check if the feature load ext DTD is active.
+> Default _false_
+
+**Return:**  
+Return true if the feature load ext DTD is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.isFeatLoadExtDTD()) {
+>	//your code
+> }
+> ```
+
+#### `void setFeatLoadExtDTD(boolean featLoadExtDTD)`
+
+This method can enable or disable the feature load ext DTD.  
+Feature _http://apache.org/xml/features/nonvalidating/load-external-dtd_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
 
 **Parameters:**
 * **validating**, true for active it, false otherwise
@@ -394,113 +492,54 @@ This method can enable or disable the validating of XML file.
 > Example:
 > ```java
 > JSX jsx = new JSX("path/to/file.xml");
-> jsx.setValidating(true);
+> jsx.setFeatLoadExtDTD(true);
 > ```
 
-#### `boolean isValidating())`
+#### `ReentrantLock getReentrantLock()`
 
-This method check if the validating is active.
-> Default _false_
+This method get the reentrant lock used for XML file.
 
 **Return:**  
-Return true if Jogger-Lock is active, false otherwise.
+Return the `java.util.concurrent.locks.ReentrantLock` object used for the lock.
 
 > Example:
 > ```java
-> JSX jogger = new JSX("path/to/file.xml");
-> if (jsx.isValidating()) {
->	//your code
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.getReentrantLock().tryLock()) {
+>	// your code
 > }
 > ```
 
-#### `void setValidating(boolean validating)`
 
-This method can enable or disable path of XML file.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#### `void setFilePath(String filePath)`
+
+This method set the path of XML file.
 
 **Parameters:**
-* **validating**, true for active it, false otherwise
+* **filePath**, path of XML file
 
 > Example:
 > ```java
 > JSX jsx = new JSX("path/to/file.xml");
-> jsx.setValidating(true);
+> jsx.setFilePath("path/to/file.xml");
 > ```
-
-#### `boolean isValidating())`
-
-This method check if the validating is active.
-> Default _false_
-
-**Return:**  
-Return true if Jogger-Lock is active, false otherwise.
-
-> Example:
-> ```java
-> JSX jogger = new JSX("path/to/file.xml");
-> if (jsx.isValidating()) {
->	//your code
-> }
-> ```
-
-#### `void setValidating(boolean validating)`
-
-This method can enable or disable the path of XML file.
-
-**Parameters:**
-* **validating**, true for active it, false otherwise
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> jsx.setValidating(true);
-> ```
-
-#### `boolean isValidating())`
-
-This method check if the validating is active.
-> Default _false_
-
-**Return:**  
-Return true if Jogger-Lock is active, false otherwise.
-
-> Example:
-> ```java
-> JSX jogger = new JSX("path/to/file.xml");
-> if (jsx.isValidating()) {
->	//your code
-> }
-> ```
-
-#### `void setValidating(boolean validating)`
-
-This method can enable or disable the path of XML file.
-
-**Parameters:**
-* **validating**, true for active it, false otherwise
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> jsx.setValidating(true);
-> ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 #### `String getFilePath()`
 
@@ -512,7 +551,7 @@ Return the path of XML file.
 
 > Example:
 > ```java
-> JSX jogger = new JSX("path/to/file.xml");
+> JSX jsx = new JSX("path/to/file.xml");
 > String path = jsx.getFilePath();
 > ```
 
@@ -539,7 +578,7 @@ Return the path of XML file.
 
 > Example:
 > ```java
-> JSX jogger = new JSX("path/to/file.xml");
+> JSX jsx = new JSX("path/to/file.xml");
 > String path = jsx.getFilePath();
 > ```
 
@@ -566,7 +605,7 @@ Return the path of XML file.
 
 > Example:
 > ```java
-> JSX jogger = new JSX("path/to/file.xml");
+> JSX jsx = new JSX("path/to/file.xml");
 > String path = jsx.getFilePath();
 > ```
 
@@ -593,7 +632,7 @@ Return the path of XML file.
 
 > Example:
 > ```java
-> JSX jogger = new JSX("path/to/file.xml");
+> JSX jsx = new JSX("path/to/file.xml");
 > String path = jsx.getFilePath();
 > ```
 
@@ -620,34 +659,7 @@ Return the path of XML file.
 
 > Example:
 > ```java
-> JSX jogger = new JSX("path/to/file.xml");
-> String path = jsx.getFilePath();
-> ```
-
-#### `void setFilePath(String filePath)`
-
-This method set the path of XML file.
-
-**Parameters:**
-* **filePath**, path of XML file
-
-> Example:
-> ```java
 > JSX jsx = new JSX("path/to/file.xml");
-> jsx.setFilePath("path/to/file.xml");
-> ```
-
-#### `String getFilePath()`
-
-This method get the path of XML file.
-> Default _null_
-
-**Return:**  
-Return the path of XML file.
-
-> Example:
-> ```java
-> JSX jogger = new JSX("path/to/file.xml");
 > String path = jsx.getFilePath();
 > ```
 
@@ -818,7 +830,7 @@ Implement _Jogger-Lock_. For more info [Jogger-Lock](https://github.com/d3v4s/jo
 * **write**, string to be writer on log file
 
 **Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
+* **LockLogException**, exception thrown if _Jogger-Lock_ failed
 
 > Example:
 > ```java
@@ -835,7 +847,7 @@ This method get the path of log file to work on.
 Return the string with the path of log file to work on.
 
 **Exceptions:**
-* **LogFileException**, exception raised if an error is return while working on the log file
+* **LogFileException**, exception thrown if an error is return while working on the log file
 
 > Example:
 > ```java
@@ -852,7 +864,7 @@ This method get the log file to work on.
 Return the log file to work on.
 
 **Exceptions:**
-* **LogFileException**, exception raised if an error is return while working on the log file
+* **LogFileException**, exception thrown if an error is return while working on the log file
 
 > Example:
 > ```java
@@ -869,7 +881,7 @@ This method get the log file to work on, only if it exists.
 If the log file exists return it, otherwise return null.
 
 **Exceptions:**
-* **LogFileException**, exception raised if an error is return while working on the log file
+* **LogFileException**, exception thrown if an error is return while working on the log file
 
 > Example:
 > ```java
@@ -893,7 +905,7 @@ For more info [Jogger-Lock](https://github.com/d3v4s/jogger/wiki/Jogger-Lock).
 Return true if _Jogger-Lock_ is disable or the lock is successful, false otherwise.
 
 **Exceptions:**
-* **LockLogException**, exception raised if the timeout for the lock expires
+* **LockLogException**, exception thrown if the timeout for the lock expires
 
 #### `void tryUnlock()`
 
