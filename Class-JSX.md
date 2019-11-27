@@ -6,7 +6,7 @@
 JSX is the principal class to manage the XML file.  
 
 ## Constructs
-* [JSX()](#)
+* [JSX()](#jsx)
 * [JSX(String filePath)](#)
 * [JSX(Document document)](#)
 
@@ -22,11 +22,15 @@ This is a simple construct.
 > ```
 
 ### `JSX(String filePath)`
+> `throws JSXLockException`
 
 This construct set the file path of XML document to be load.
 
 **Parameters:**
 * **filePath**, path to XML file
+
+**Exceptions:**
+* **JSXLockException**, exception raised if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -51,265 +55,113 @@ This construct set the XML document to work on.
 ## Methods
 
 * [**Static**](#static)
-  * [void writeLog(String write, String logName, String... splitLogDir)](#void-writelogstring-write-string-logname-string-splitlogdir)
-  * [void writeLog(String write, String logName, Integer maxSizeBytes, String... splitLogDir)](#void-writelogstring-write-string-logname-integer-maxsizebytes-string-splitlogdir)
-  * [String getLogDirPath(String... splitLogDir)](#string-getlogdirpathstring-splitlogdir)
-  * [File getLogFile(String logName, String... splitLogDir)](#file-getlogfilestring-logname-string-splitlogdir)
-  * [File getLogFile(String logName, Integer maxSizeBytes, String... splitLogDir)](#file-getlogfilestring-logname-integer-maxsizebytes-string-splitlogdir)
-  * [File getLogFileIfExists(String logName, String... splitLogDir)](#file-getlogfileifexistsstring-logname-string-splitlogdir)
-  * [File getLogFileIfExists(String logName, Integer maxSizeBytes, String... splitLogDir)](#file-getlogfileifexistsstring-logname-integer-maxsizebytes-string-splitlogdir)
-  * [String getLogFilePath(String logName, String... splitLogDir)](#string-getlogfilepathstring-logname-string--splitlogdir)
-  * [String getLogFilePath(String logName, Integer maxSizeBytes, String... splitLogDir)](#string-getlogfilepathstring-logname-integer-maxsizebytes-string-splitlogdir)
-  * [String getLogFilePathIfExists(String logName, String... splitLogDir)](#string-getlogfilepathifexistsstring-logname-string-splitlogdir)
-  * [String getLogFilePathIfExists(String logName, Integer maxSizeBytes, String... splitLogDir)](#file-getlogfileifexistsstring-logname-integer-maxsizebytes-string-splitlogdir-1)
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
 
 ***
 
 * [**Get and Set**](#get-and-set)
-  * [String getPrefixLogFile()](#string-getprefixlogfile)
-  * [void setPrefixLogFile(String prefixLogFile)](#void-setprefixlogfilestring-prefixlogfile)
-  * [String getLogName()](#string-getlogname)
-  * [void setLogName(String logName)](#void-setlognamestring-logname)
-  * [String getFileType()](#string-getfiletype)
-  * [void setFileType(String fileType)](#void-setfiletypestring-filetype)
-  * [int getMaxSizeBytes(](#int-getmaxsizebytes)
-  * [void setMaxSizeBytes(int maxSizeBytes)](#void-setmaxsizebytesint-maxsizebytes)
-  * [boolean isLock()](#boolean-islock)
-  * [void setLock(boolean lock)](#void-setlockboolean-lock)
-  * [String[] getSplitLogDir()](#string-getsplitlogdir)
-  * [void setSplitLogDir(String... splitLogDir)](#void-setsplitlogdirstring-splitlogdir)
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
+  * []()
 
-* [**Log**](#log)
-  * [void writeLog(String write)](#void-writelogstring-write)
-  * [String getLogFilePath()](#string-getlogfilepath)
-  * [File getFile()](#file-getfile)
-  * [File getFileIfExists()](#file-getfileifexists)
+* [**Writer**](#writer)
 
-* [**Protected**](#protected)
-  * [boolean tryLock()](#boolean-trylock)
-  * [void tryUnlock()](#void-tryunlock)
+* [**Reader**](#reader)
 
 ***
 
 ### Static
 
-#### `void writeLog(String write, String logName, String... splitLogDir)`
-> `throws LockLogException`
+#### `Document createDocument(String pathFile)`
+> `throws XMLException`
 
 This method write a log.
 
+**Return:**  
+Return an object `org.w3c.dom.Document` that rapresents the XML file.  
+
 **Parameters:**
-* **write**, string to be writed
-* **logName**, name for log file
-* **splitLogDir**, split path to work on
+* **pathFile**, path to XML file
 
 **Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
+* **XMLException**, exception raised the document creation return a error.
 
 > Example:
 > ```java
-> Jogger.writeLog("startng log", "myapp", "my", "dir");
+> Document doc = Jogger.createDocument("path/to/file.xml");
 > ```
 
-#### `void writeLog(String write, String logName, Integer maxSizeBytes, String... splitLogDir)`
-> `throws LockLogException`
+#### `Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)`
+> `throws XMLException`
 
 This method write a log.
 
+**Return:**  
+Return an object `org.w3c.dom.Document` that rapresents the XML file.  
+
 **Parameters:**
-* **write**, string to be writed
-* **logName**, name for log file
-* **maxSizeBytes**, maximum size of log file, in bytes
-* **splitLogDir**, split path to work on
+* **pathFile**, path to XML file
+* **validating**, activate validating
+* **namespaceAware**, activate namespace aware
+* **featValidation**, activate feature validation
+* **featNamespaces**, activate feature namespaces
+* **featLoadDTDGramm**, activate feature load DTD gramm
+* **featLoadExtDTD**, activate feature load ext DTD
 
 **Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
+* **XMLException**, exception raised the document creation return a error.
 
 > Example:
 > ```java
-> Jogger.writeLog("startng log", "myapp", 1024000 "my", "dir");
+> Document doc = Jogger.createDocument("path/to/file.xml", false, false, false, false, false, false);
 > ```
 
-#### `String getLogDirPath(String... splitLogDir)`
+#### `int getGreatId(Set<String> idSet)`
+> `throws XMLException`
 
-This method get the path of log directory, by directory list passed.
+This method get the great Integer id.
 
 **Return:**  
-Return the string of the path formatted for OS.  
-The path start with the current working directory,
-and append to it the folder 'log' with the directory list passed
+Return the great Integer id
 
 **Parameters:**
-* **splitLogDir**, split path
+* **idSet**, set of id
 
 > Example:
 > ```java
-> String path = Jogger.getLogDirPath("my", "dir", "log");
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, Node> mapElement = jsx.getMapIdElement("my-element");
+> Set<String> idSet = mapElement.keySet();
+> int greatId = Jogger.getGreatId(idSet);
 > ```
 
-#### `File getLogFile(String logName, String... splitLogDir)`
-> `throws LockLogException`
+#### `void removeBlankLines(Document document)`
+> `throws JSXException`
 
-This method get a log file.
-
-**Return:**  
-Return the log file to work on.
+This method remove the blank lines on XML document.
 
 **Parameters:**
-* **logName**, name of log file
-* **splitLogDir**, split path to search the log file
+* **document**, XML document. Class `org.w3c.dom.Document`
 
 **Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
+* **JSXException**, exception raised if the operation return a error.
 
 > Example:
 > ```java
-> File file = Jogger.getLogFile("myapp", "my", "dir", "log");
-> ```
-
-#### `File getLogFile(String logName, Integer maxSizeBytes, String... splitLogDir)`
-> `throws LockLogException`
-
-This method get a log file.
-
-**Return:**  
-Return the log file to work on.
-
-**Parameters:**
-* **logName**, name of log file
-* **maxSizeBytes**, maximum size of log file, in bytes
-* **splitLogDir**, split path to search the log file
-
-**Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
-
-> Example:
-> ```java
-> File file = Jogger.getLogFile("myapp", 1024000, "my", "dir", "log");
-> ```
-
-#### `File getLogFileIfExists(String logName, String... splitLogDir)`
-> `throws LockLogException`
-
-This method get a log file if it exists.
-
-**Return:**  
-If exists return the log file to work on, null otherwise.
-
-**Parameters:**
-* **logName**, name of log file
-* **splitLogDir**, split path to search the log file
-
-**Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
-
-> Example:
-> ```java
-> File file = Jogger.getLogFileIfExists("myapp", "my", "dir", "log");
-> ```
-
-#### `File getLogFileIfExists(String logName, Integer maxSizeBytes, String... splitLogDir)`
-> `throws LockLogException`
-
-This method get a log file if it exists.
-
-**Return:**  
-If exists return the log file to work on, null otherwise.
-
-**Parameters:**
-* **logName**, name of log file
-* **maxSizeBytes**, maximum size of log file, in bytes
-* **splitLogDir**, split path to search the log file
-
-**Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
-
-> Example:
-> ```java
-> File file = Jogger.getLogFileIfExists("myapp", 1024000, "my", "dir", "log");
-> ```
-
-#### `String getLogFilePath(String logName, String...  splitLogDir)`
-> `throws LockLogException`
-
-This method get the path of log file.
-
-**Return:**  
-Return the path of log file to work on.
-
-**Parameters:**
-* **logName**, name of log file
-* **splitLogDir**, split path to search the log file
-
-**Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
-
-> Example:
-> ```java
-> String path = Jogger.getLogFilePath("myapp", "my", "dir", "log");
-> ```
-
-#### `String getLogFilePath(String logName, Integer maxSizeBytes, String... splitLogDir)`
-> `throws LockLogException`
-
-This method get the path of log file.
-
-**Return:**  
-Return the path of log file to work on.
-
-
-**Parameters:**
-* **logName**, name of log file
-* **maxSizeBytes**, maximum size of log file, in bytes
-* **splitLogDir**, split path to search the log file
-
-**Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
-
-> Example:
-> ```java
-> String path = Jogger.getLogFilePath("myapp", 1024000, "my", "dir", "log");
-> ```
-
-#### `String getLogFilePathIfExists(String logName, String... splitLogDir)`
-> `throws LockLogException`
-
-This method get the path of log file if it exists.
-
-**Return:**  
-If exists return the path of log file to work on, null otherwise.
-
-**Parameters:**
-* **logName**, name of log file
-* **splitLogDir**, split path to search the log file
-
-**Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
-
-> Example:
-> ```java
-> File file = Jogger.getLogFile("myapp", "my", "dir", "log");
-> ```
-
-#### `File getLogFileIfExists(String logName, Integer maxSizeBytes, String... splitLogDir)`
-> `throws LockLogException`
-
-This method get the path of log file if it exists.
-
-**Return:**  
-If exists return the path of log file to work on, null otherwise.
-
-**Parameters:**
-* **logName**, name of log file
-* **maxSizeBytes**, maximum size of log file, in bytes
-* **splitLogDir**, split path to search the log file
-
-**Exceptions:**
-* **LockLogException**, exception raised if _Jogger-Lock_ failed
-
-> Example:
-> ```java
-> File file = Jogger.getLogFile("myapp", 1024000, "my", "dir", "log");
+> Document doc = Jogger.createDocument("path/to/file.xml");
+> Jogger.removeBlankLines(doc);
 > ```
 
 ***
