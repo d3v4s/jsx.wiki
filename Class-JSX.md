@@ -6,9 +6,9 @@
 JSX is the principal class to manage the XML file.  
 
 ## Constructs
-* [JSX()](#jsx)
-* [JSX(String filePath)](#jsx-string-filepath)
-* [JSX(Document document)](#jsx-document-document)
+* [JSX()](#jsx-1)
+* [JSX(String filePath)](#jsxstring-filepath)
+* [JSX(Document document)](#jsxdocument-document)
 
 ***
 
