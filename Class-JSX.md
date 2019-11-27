@@ -100,7 +100,7 @@ Return an object `org.w3c.dom.Document` that rapresents the XML file.
 
 > Example:
 > ```java
-> Document doc = Jogger.createDocument("path/to/file.xml");
+> Document doc = JSX.createDocument("path/to/file.xml");
 > ```
 
 #### `Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)`
@@ -125,7 +125,7 @@ Return an object `org.w3c.dom.Document` that rapresents the XML file.
 
 > Example:
 > ```java
-> Document doc = Jogger.createDocument("path/to/file.xml", false, false, false, false, false, false);
+> Document doc = JSX.createDocument("path/to/file.xml", false, false, false, false, false, false);
 > ```
 
 #### `int getGreatId(Set<String> idSet)`
@@ -160,40 +160,345 @@ This method remove the blank lines on XML document.
 
 > Example:
 > ```java
-> Document doc = Jogger.createDocument("path/to/file.xml");
-> Jogger.removeBlankLines(doc);
+> Document doc = JSX.createDocument("path/to/file.xml");
+> JSX.removeBlankLines(doc);
 > ```
 
 ***
 
 ### Get and Set
 
-#### `String getPrefixLogFile()`
+#### `String getFilePath()`
 
-This method get the prefix for log file name.
-> Default *"log\_"*
+This method get the path of XML file.
+> Default _null_
 
 **Return:**  
-Return the prefix for log file name.
+Return the path of XML file.
 
 > Example:
 > ```java
-> Jogger jogger = new Jogger();
-> String string = jogger.getPrefixLogFile();
+> JSX jsx = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
 > ```
 
-#### `void setPrefixLogFile(String prefixLogFile)`
+#### `void setFilePath(String filePath)`
 
-This method set the prefix for log file name.
+This method set the path of XML file.
 
 **Parameters:**
-* **prefixLogFile**, prefix for log file name
+* **filePath**, path of XML file
 
 > Example:
 > ```java
-> Jogger jogger = new Jogger();
-> jogger.setPrefixLogFile("mylog_");
+> JSX jsx = new JSX();
+> jsx.setFilePath("path/to/file.xml");
 > ```
+
+#### `Document getDocument()`
+
+This method get the XML document.
+> Default _null_
+
+**Return:**  
+Return the XML document. Class `org.w3c.dom.Document`
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
+> ```
+
+#### `void setDocument(Document document)`
+
+This method set the the XML document.  
+
+**Parameters:**
+* **document**, XML document. Class `org.w3c.dom.Document`
+
+> Example:
+> ```java
+> JSX jsx = new JSX();
+> Document doc = JSX.getDocument("path/to/file.xml");
+> jsx.setDocument(doc);
+> ```
+
+#### `boolean isLock()`
+
+This method check if the _JSX-Lock_ is active.
+Read [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+> Default _false_
+
+**Return:**  
+Return true if _JSX-Lock_ is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.isLock()) {
+> \t//your code
+> }
+> ```
+
+#### `void setLock(boolean lock)`
+
+This method can enable or disable _JSX-Lock_.  
+Read [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **lock**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setLock(true);
+> ```
+
+#### `int getIndentAmount()`
+
+This method get the number of sapces for the indent.
+> Default _4_
+
+**Return:**  
+Return the number of sapces for the indent.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> int indAmnt = jsx.getIndentAmount();
+> ```
+
+#### `void setIndentAmount(int indentAmount)`
+
+This method set the number of sapces for the indent.
+
+**Parameters:**
+* **indentAmount**, number of sapces for the indent
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setIndentAmount(8);
+> ```
+
+#### `boolean isAutoFlush()`
+
+This method check if the _autoflush_ is active.
+> Default _false_
+
+**Return:**  
+Return true if _autoflush_ is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.isAutoFlush()) {
+> \t//your code
+> }
+> ```
+
+#### `void setAutoFlush(boolean autoFlush)`
+
+This method can enable or disable _autoflush_.
+
+**Parameters:**
+* **autoFlush**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setAutoFlush(true);
+> ```
+
+#### `boolean isValidating())`
+
+This method get the path of XML file.
+> Default _null_
+
+**Return:**  
+Return the path of XML file.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> if (jsx.isValidating()) {
+> \t//your code
+> }
+> ```
+
+#### `void setValidating(boolean validating)`
+
+This method set the path of XML file.
+
+**Parameters:**
+* **filePath**, path of XML file
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setValidating(true);
+> ```
+
+#### `String getFilePath()`
+
+This method get the path of XML file.
+> Default _null_
+
+**Return:**  
+Return the path of XML file.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
+> ```
+
+#### `void setFilePath(String filePath)`
+
+This method set the path of XML file.
+
+**Parameters:**
+* **filePath**, path of XML file
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFilePath("path/to/file.xml");
+> ```
+
+#### `String getFilePath()`
+
+This method get the path of XML file.
+> Default _null_
+
+**Return:**  
+Return the path of XML file.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
+> ```
+
+#### `void setFilePath(String filePath)`
+
+This method set the path of XML file.
+
+**Parameters:**
+* **filePath**, path of XML file
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFilePath("path/to/file.xml");
+> ```
+
+#### `String getFilePath()`
+
+This method get the path of XML file.
+> Default _null_
+
+**Return:**  
+Return the path of XML file.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
+> ```
+
+#### `void setFilePath(String filePath)`
+
+This method set the path of XML file.
+
+**Parameters:**
+* **filePath**, path of XML file
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFilePath("path/to/file.xml");
+> ```
+
+#### `String getFilePath()`
+
+This method get the path of XML file.
+> Default _null_
+
+**Return:**  
+Return the path of XML file.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
+> ```
+
+#### `void setFilePath(String filePath)`
+
+This method set the path of XML file.
+
+**Parameters:**
+* **filePath**, path of XML file
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFilePath("path/to/file.xml");
+> ```
+
+#### `String getFilePath()`
+
+This method get the path of XML file.
+> Default _null_
+
+**Return:**  
+Return the path of XML file.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
+> ```
+
+#### `void setFilePath(String filePath)`
+
+This method set the path of XML file.
+
+**Parameters:**
+* **filePath**, path of XML file
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setFilePath("path/to/file.xml");
+> ```
+
+#### `String getFilePath()`
+
+This method get the path of XML file.
+> Default _null_
+
+**Return:**  
+Return the path of XML file.
+
+> Example:
+> ```java
+> JSX jogger = new JSX("path/to/file.xml");
+> String path = jsx.getFilePath();
+> ```
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### `String getLogName()`
 
@@ -290,7 +595,7 @@ Return true if _Jogger-Lock_ is active, false otherwise.
 > Jogger jogger = new Jogger();
 > jogger.setLock(true);
 > if (jogger.isLock()) {
->	//your code
+> \t//your code
 > }
 > ```
 
