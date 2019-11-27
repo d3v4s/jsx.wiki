@@ -1,13 +1,12 @@
 # [Home](https://github.com/d3v4s/jsx/wiki)
 
 ## [Classes](https://github.com/d3v4s/jsx/wiki/Classes)
-* [Jogger](https://github.com/d3v4s/jogger/wiki/Class-Jogger)
-* [JoggerDebug](https://github.com/d3v4s/jogger/wiki/Class-JoggerDebug)
-* [JoggerError](https://github.com/d3v4s/jogger/wiki/Class-JoggerError)
+* [JSX](https://github.com/d3v4s/jogger/wiki/Class-Jogger)
 
 ## [Exceptions](https://github.com/d3v4s/jsx/wiki/Exceptions)
-* [LogFileException](https://github.com/d3v4s/jogger/wiki/Exceptions#logfileexception)
-* [LockLogException](https://github.com/d3v4s/jogger/wiki/Exceptions#locklogexception)
+* [JSXException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxexception)
+* [JSXLockException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxlockexception)
+* [XMLException](https://github.com/d3v4s/jsx/wiki/Exceptions#xmlexception)
 
 ## Feature
 * [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock)

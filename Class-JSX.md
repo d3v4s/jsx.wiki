@@ -1,65 +1,49 @@
-# Jogger
+# JSX
 
-> Package [jogger](https://github.com/d3v4s/jogger/tree/master/jogger/src/jogger)  
-> File [Jogger.java](https://github.com/d3v4s/jogger/tree/master/jogger/src/jogger/Jogger.java)
+> Package [jsx](https://github.com/d3v4s/jsx/tree/master/jsx/src/jsx)  
+> File [JSX.java](https://github.com/d3v4s/jsx/tree/master/jsx/src/jsx/JSX.java)
 
-Jogger is the principal class to manage the logs.  
-You can extend me and create your log class. Look
-[JoggerDebug](https://github.com/d3v4s/jogger/wiki/Class-JoggerDebug) and
-[JoggerError](https://github.com/d3v4s/jogger/wiki/Class-JoggerError), they are
-two simple example.
+JSX is the principal class to manage the XML file.  
 
 ## Constructs
-* [Jogger(String... splitLogDir)](#joggerstring-splitlogdir)
-* [Jogger(String logName, String... splitLogDir)](#joggerstring-logname-string-splitlogdir)
-* [Jogger(String logName, Integer maxSizeBytes, String... splitLogDir)](#joggerstring-logname-integer-maxsizebytes-string-splitlogdir)
+* [JSX()](#)
+* [JSX(String filePath)](#)
+* [JSX(Document document)](#)
 
 ***
 
-### `Jogger(String... splitLogDir)`
+### `JSX()`
 
-This construct set the path to work on, divided by directory.
-
-**Parameters:**
-* **splitLogDir**, split path to work on
+This is a simple construct.
 
 > Example:
 > ```java
-> // this set the path 'my/path/to/work'
-> Jogger j = new Jogger("my", "path", "to", "work");
+> JSX jsx = new JSX();
 > ```
 
-### `Jogger(String logName, String... splitLogDir)`
+### `JSX(String filePath)`
 
-This construct set the log name and the path.
+This construct set the file path of XML document to be load.
 
 **Parameters:**
-* **logName**, name for log file
-* **splitLogDir**, split path to work on
+* **filePath**, path to XML file
 
 > Example:
 > ```java
-> // set only logName and use the default log path
-> Jogger j = new Jogger("log_name");
-> // otherwise
-> Jogger j2 = new Jogger("log_name", "my", "path", "to", "log");
+> JSX jsx = new JSX("path/to/file.xml");
 > ```
 
-### `Jogger(String logName, Integer maxSizeBytes, String... splitLogDir)`
+### `JSX(Document document)`
 
-This construct set the log name, max size of log file and the path.
+This construct set the XML document to work on.
 
 **Parameters:**
-* **logName**, name for log file
-* **maxSizeBytes**, maximum size of log file, in bytes
-* **splitLogDir**, split path to work on
+* **document**, XML document. Class `org.w3c.dom.Document`
 
 > Example:
 > ```java
-> // set only logName and max size, use the default log path
-> Jogger j = new Jogger("log_name", 1024000);
-> // otherwise
-> Jogger j2 = new Jogger("log_name", 1024000, "my", "path", "to", "log");
+> Document doc = JSX.createDocument("path/to/file.xml");
+> JSX jsx = new JSX(doc);
 > ```
 
 ***
