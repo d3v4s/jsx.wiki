@@ -1,4 +1,4 @@
-# Jogger-Lock
+# JSX-Lock
 
 JSX-Lock is the implementation of `java.util.concurrent.locks.ReentrantLock` class,
 on the JSX library.  
@@ -19,6 +19,6 @@ if the timeout expire.
 > ```java
 > JSX jsx = new JSX("path/to/file.xml");
 > jsx.setLock(true);
-> // now the writer method use JSX-Lock
+> // now the writer and reader method use JSX-Lock
 > jsx.addElement("new-element");
 > ```
