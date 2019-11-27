@@ -1,23 +1,33 @@
 # Exceptions
 
-* [LockLogException](#locklogexception)
-* [LogFileException](#logfileexception)
+* [JSXException](#jsxexception)
+* [JSXLockException](#jsxlockexception)
+* [XMLException](#xmlexception)
 
-## LockLogException
+## JSXException
 
-> Package [exception](https://github.com/d3v4s/jogger/tree/master/jogger/src/exception)  
-> File [LockLogException.java](https://github.com/d3v4s/jogger/tree/master/jogger/src/exception/LockLogException.java)
+> Package [exception](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception)  
+> File [JSXException.java](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception/JSXException.java)
 
 
-This exception is raised if _Jogger-Lock_ failed.
+This exception is raised for generic JSX exception.
 
 ***
 
-## LogFileException
+## JSXLockException
 
-> Package [exception](https://github.com/d3v4s/jogger/tree/master/jogger/src/exception)  
-> File [LogFileException.java](https://github.com/d3v4s/jogger/tree/master/jogger/src/exception/LogFileException.java)
+> Package [exception](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception)  
+> File [JSXLockException.java](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception/JSXLockException.java)
 
-This exception is raised in case of errors while working on the log file.
+This exception is raised if _JSX-Lock_ failed.
+
+***
+
+## XMLException
+
+> Package [exception](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception)  
+> File [XMLException.java](https://github.com/d3v4s/jsx/tree/master/jsx/src/exception/XMLException.java)
+
+This exception is raised in case of errors while working on XML document.
 
 ***

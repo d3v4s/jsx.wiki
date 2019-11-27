@@ -1,7 +1,7 @@
 # [Home](https://github.com/d3v4s/jsx/wiki)
 
 ## [Classes](https://github.com/d3v4s/jsx/wiki/Classes)
-* [JSX](https://github.com/d3v4s/jogger/wiki/Class-Jogger)
+* [JSX](https://github.com/d3v4s/jsx/wiki/Class-JSX)
 
 ## [Exceptions](https://github.com/d3v4s/jsx/wiki/Exceptions)
 * [JSXException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxexception)
