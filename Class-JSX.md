@@ -544,7 +544,8 @@ Return the `java.util.concurrent.locks.ReentrantLock` object used for the lock.
 #### `void addElement(String nameElement)`
 > `throws JSXLockException`
 
-This method add a element on document.  
+This method add a element on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -562,7 +563,8 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 #### `void addElement(String nameElement, String textContent)`
 > `throws JSXLockException`
 
-This method add a element with text on document.  
+This method add a element with text on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -581,7 +583,8 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 #### `void addElement(String nameElement, Map<String, String> attributesMap)`
 > `throws JSXLockException`
 
-This method add a element with attributes on document.  
+This method add a element with attributes on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -602,7 +605,8 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 #### `void addElementWithId(String nameElement, String idElement)`
 > `throws JSXLockException`
 
-This method add a element with the id attribute on document.  
+This method add a element with the id attribute on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -621,7 +625,8 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 #### `void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode)`
 > `throws JSXLockException`
 
-This method add a element with the id attribute and child elements on document.  
+This method add a element with the id attribute and child elements on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -644,7 +649,8 @@ The key is the name of child element, the value is the text body
 #### `void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode)`
 > `throws JSXLockException`
 
-This method add a element with attributes and child elements on document.  
+This method add a element with attributes and child elements on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -669,7 +675,8 @@ The key is the name of child element, the value is the text body
 #### `void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode, Map<String, String> mapIdChild)`
 > `throws JSXLockException`
 
-This method add a element with the id attribute and child elements with id on document.  
+This method add a element with the id attribute and child elements with id on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -696,7 +703,8 @@ The key is the name of child element, the value is the id
 #### `void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode, Map<String, Map<String, String>> attributesMapChild)`
 > `throws JSXLockException`
 
-This method add a element and child elements, with attributes, on document.  
+This method add a element and child elements, with attributes, on document.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -727,7 +735,8 @@ The key is name of child element, the value is the map with the attributes
 #### `void appendElement(Node parentNode, String nameElement, String textContext)`
 > `throws JSXLockException`
 
-This method append new element on parent node.  
+This method append new element on parent node.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -749,7 +758,8 @@ Class `org.w3c.dom.Node`
 #### `void appendElement(Node parentNode, String nameElement, String idElement, String textContext)`
 > `throws JSXLockException`
 
-This method append new element on parent node.  
+This method append new element on parent node.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -772,7 +782,8 @@ Class `org.w3c.dom.Node`
 #### `void appendElement(Node parentNode, String nameElement, Map<String, String> attributesMap, String textContext)`
 > `throws JSXLockException`
 
-This method append new element on parent node.  
+This method append new element on parent node.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -797,7 +808,8 @@ Class `org.w3c.dom.Node`
 #### `void appendElementWithChild(Node parentNode, String nameElement, Map<String, String> mapChildNode)`
 > `throws JSXLockException`
 
-This method append new element on parent node.  
+This method append new element on parent node.
+When the operation is finished, the _autoflush_ is performed.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
@@ -819,29 +831,69 @@ The key is name of child element, the value is the text body
 > jsx.appendElement(node, "new-element", childs);
 > ```
 
+#### `void deleteNode(String nameElement, String id)`
+> `throws JSXLockException`
 
+This method delete an element with name and id specified.
+When the operation is finished, the _autoflush_ is performed.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
+**Parameters:**
+* **nameElement**, name of element to be delete
+* **id**, id of element to be delete
 
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
 
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.deleteNode("element", "id-element");
+> ```
 
+#### `void deleteNode(Node node)`
+> `throws JSXLockException`
 
+This method delete the node passed.
+When the operation is finished, the _autoflush_ is performed.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
+**Parameters:**
+* **node**, node to be delete. Class `org.w3c.dom.Node`
 
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
 
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getElementById("element", "id-element");
+> jsx.deleteNode(node);
+> ```
 
+#### `void removeBlankLines()`
+> `throws JSXLockException`
+
+This method remove the blankLines from XML document.
+When the operation is finished, the _autoflush_ is performed.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.removeBlankLines();
+> ```
 
 
 ***
 
 ### Reader
 
-
-
-
-
-
 #### `String getLogFilePath()`
-> `throws LogFileException`
+> `throws JSXLockException`
 
 This method get the path of log file to work on.
 
@@ -849,13 +901,18 @@ This method get the path of log file to work on.
 Return the string with the path of log file to work on.
 
 **Exceptions:**
-* **LogFileException**, exception thrown if an error is return while working on the log file
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
 
 > Example:
 > ```java
 > Jogger jogger = new Jogger();
 > String logFilePath = jogger.getLogFilePath();
 > ```
+
+
+
+
+
 
 #### `File getFile()`
 > `throws LogFileException`
