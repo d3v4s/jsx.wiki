@@ -57,26 +57,38 @@ This construct set the XML document to work on.
 * [**Static**](#static)
   * [Document createDocument(String pathFile](#document-createdocumentstring-pathfile)
   * [Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)](#document-createdocumentstring-pathfile-boolean-validating-boolean-namespaceaware-boolean-featvalidation-boolean-featnamespaces-boolean-featloaddtdgramm-boolean-featloadextdtd)
-  * []()
-  * []()
-  * []()
-
-
+  * [int getGreatId(Set<String> idSet)](#int-getgreatidset-string-idset)
+  * [void removeBlankLines(Document document)](#void-removeblanklinesdocument-document)
 
 ***
 
 * [**Get and Set**](#get-and-set)
-  * []()
-  * []()
-  * []()
-  * []()
-  * []()
-  * []()
-  * []()
-  * []()
-  * []()
-  * []()
-  * []()
+  * [String getFilePath()](#string-getfilepath)
+  * [void setFilePath(String filePath)](#void-setfilepathstring-filepath)
+  * [Document getDocument()](#document-getdocument)
+  * [void setDocument(Document document)](#void-setdocumentdocument-document)
+  * [boolean isLock()](#boolean-islock)
+  * [void setLock(boolean lock)](#void-setlockboolean-lock)
+  * [int getIndentAmount()](#int-getgreatid-set-string-idset)
+  * [void setIndentAmount(int indentAmount) ](#void-setindentamountint-indentamount)
+  * [boolean isAutoFlush()](#boolean-isautoflush)
+  * [void setAutoFlush(boolean autoFlush)](#void-setautoflushboolean-autoflush)
+  * [boolean isValidating()](#boolean-isvalidating)
+  * [void setValidating(boolean validating)(#void-setvalidatingboolean-validating)
+  * [boolean isNamespaceAware()](#boolean-isnamespaceaware)
+  * [void setNamespaceAware(boolean namespaceAware)](#void-setnamespaceawareboolean-namespaceaware)
+  * [boolean isFeatValidation()](#boolean-isfeatvalidation)
+  * [void setFeatValidation(boolean featValidation)](#void-setfeatvalidationboolean-featvalidation)
+  * [boolean isLock()](#boolean-islock)
+  * [void setLock(boolean lock)](#void-setlockboolean-lock)
+  * [boolean isFeatNamespaces()](#boolean-isfeatnamespaces)
+  * [void setFeatNamespaces(boolean featNamespaces)](#void-setfeatnamespacesboolean-featnamespaces)
+  * [boolean isFeatLoadDTDGramm()](#boolean-isfeatloaddtdgramm)
+  * [void setFeatLoadDTDGramm(boolean featLoadDTDGramm)](#void-setfeatloaddtdgrammboolean-featloaddtdgramm)
+  * [boolean isFeatLoadExtDTD()](#boolean-isfeatloaddtdgramm)
+  * [void setFeatLoadExtDTD(boolean featLoadExtDTD)](#void-setfeatloadextdtdboolean-featloadextdtd)
+  * [ReentrantLock getReentrantLock()](#reentrantlock-getreentrantlock)
+  
 
 * [**Writer**](#writer)
 
@@ -510,314 +522,9 @@ Return the `java.util.concurrent.locks.ReentrantLock` object used for the lock.
 > }
 > ```
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-#### `void setFilePath(String filePath)`
-
-This method set the path of XML file.
-
-**Parameters:**
-* **filePath**, path of XML file
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> jsx.setFilePath("path/to/file.xml");
-> ```
-
-#### `String getFilePath()`
-
-This method get the path of XML file.
-> Default _null_
-
-**Return:**  
-Return the path of XML file.
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> String path = jsx.getFilePath();
-> ```
-
-#### `void setFilePath(String filePath)`
-
-This method set the path of XML file.
-
-**Parameters:**
-* **filePath**, path of XML file
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> jsx.setFilePath("path/to/file.xml");
-> ```
-
-#### `String getFilePath()`
-
-This method get the path of XML file.
-> Default _null_
-
-**Return:**  
-Return the path of XML file.
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> String path = jsx.getFilePath();
-> ```
-
-#### `void setFilePath(String filePath)`
-
-This method set the path of XML file.
-
-**Parameters:**
-* **filePath**, path of XML file
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> jsx.setFilePath("path/to/file.xml");
-> ```
-
-#### `String getFilePath()`
-
-This method get the path of XML file.
-> Default _null_
-
-**Return:**  
-Return the path of XML file.
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> String path = jsx.getFilePath();
-> ```
-
-#### `void setFilePath(String filePath)`
-
-This method set the path of XML file.
-
-**Parameters:**
-* **filePath**, path of XML file
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> jsx.setFilePath("path/to/file.xml");
-> ```
-
-#### `String getFilePath()`
-
-This method get the path of XML file.
-> Default _null_
-
-**Return:**  
-Return the path of XML file.
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> String path = jsx.getFilePath();
-> ```
-
-#### `void setFilePath(String filePath)`
-
-This method set the path of XML file.
-
-**Parameters:**
-* **filePath**, path of XML file
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> jsx.setFilePath("path/to/file.xml");
-> ```
-
-#### `String getFilePath()`
-
-This method get the path of XML file.
-> Default _null_
-
-**Return:**  
-Return the path of XML file.
-
-> Example:
-> ```java
-> JSX jsx = new JSX("path/to/file.xml");
-> String path = jsx.getFilePath();
-> ```
-
-
-
-
-
-
-
-
-
-
-
-
-
-#### `String getLogName()`
-
-This method get the log name.
-> Default _"jogger"_
-
-**Return:**  
-Return the log name.
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> String string = jogger.getLogName();
-> ```
-
-#### `void setLogName(String logName)`
-
-This method set the log name.
-
-**Parameters:**
-* **logName**, log name
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> jogger.setLogName("myapp");
-> ```
-
-#### `String getFileType()`
-> Default _".log"_
-
-This method get the log file type.
-
-**Return:**  
-Return the log file type.
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> String string = jogger.getFileType();
-> ```
-
-#### `void setFileType(String fileType)`
-
-This method set the log file type.
-
-**Parameters:**
-* **fileType**, log file type
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> jogger.setFileType(".log");
-> ```
-
-#### `int getMaxSizeBytes()`
-
-This method get the maximum size for log file.
-> Default _51200_
-
-**Return:**  
-Return the maximum size, in bytes, for log file.
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> int maxSize = jogger.getMaxSizeBytes();
-> ```
-
-#### `void setMaxSizeBytes(int maxSizeBytes)`
-
-This method set the maximum size for log file.
-
-**Parameters:**
-* **maxSizeBytes**, maximum size, in bytes, for log file
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> jogger.setMaxSizeBytes(1024000);
-> ```
-
-#### `boolean isLock()`
-
-This method check if the _Jogger-Lock_ is active.  
-Read [Jogger-Lock](https://github.com/d3v4s/jogger/wiki/Jogger-Lock).
-> Default _false_
-
-**Return:**  
-Return true if _Jogger-Lock_ is active, false otherwise.
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> jogger.setLock(true);
-> if (jogger.isLock()) {
->	//your code
-> }
-> ```
-
-#### `void setLock(boolean lock)`
-
-This method can enable or disable _Jogger-Lock_.
-Read [Jogger-Lock](https://github.com/d3v4s/jogger/wiki/Jogger-Lock).
-
-**Parameters:**
-* **lock**, true for active it, false otherwise
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> jogger.setLock(true);
-> ```
-
-#### `String[] getSplitLogDir()`
-
-This method get the split path of log directory.
-> Default _{"jogger"}_
-
-**Return:**  
-Return the split path of log directory.
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> String[] splitPath = jogger.getSplitLogDir();
-> ```
-
-#### `void setSplitLogDir(String... splitLogDir)`
-
-This method get the split path of log directory.
-
-**Parameters:**
-* **splitLogDir**, split path to log directory
-
-> Example:
-> ```java
-> Jogger jogger = new Jogger();
-> jogger.setSplitLogDir("my", "log", "dir");
-> ```
-
 ***
 
-### Log
+### Writer
 
 #### `void writeLog(String write)`
 > `throws LockLogException`
