@@ -57,7 +57,7 @@ This construct set the XML document to work on.
 * [**Static**](#static)
   * [Document createDocument(String pathFile](#document-createdocumentstring-pathfile)
   * [Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)](#document-createdocumentstring-pathfile-boolean-validating-boolean-namespaceaware-boolean-featvalidation-boolean-featnamespaces-boolean-featloaddtdgramm-boolean-featloadextdtd)
-  * [int getGreatId(Set<String> idSet)](#int-getgreatidset-string-idset)
+  * [int getGreatId(Set&lt;String&gt; idSet)](#int-getgreatidset-string-idset)
   * [void removeBlankLines(Document document)](#void-removeblanklinesdocument-document)
 
 ***
@@ -93,16 +93,16 @@ This construct set the XML document to work on.
 * [**Writer**](#writer)
   * [void addElement(String nameElement)](#void-addelementstring-nameelement)
   * [void addElement(String nameElement, String textContent)](#void-addelementstring-nameelement-string-textcontent)
-  * [void addElement(String nameElement, Map<String, String> attributesMap)](#void-addelementstring-nameelement-map-string-string-attributesmap)
+  * [void addElement(String nameElement, Map&lt;String, String&gt; attributesMap)](#void-addelementstring-nameelement-map-string-string-attributesmap)
   * [void addElementWithId(String nameElement, String idElement)](#void-addelementwithidstring-nameelement-string-idelement)
-  * [void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode)
-  * [void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode)
-  * [void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode, Map<String, String> mapIdChild)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode-map-string-string-mapidchild)
-  * [void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode, Map<String, Map<String, String>> attributesMapChild)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode-map-string-map-string-string-attributesmapchild)
+  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode)
+  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode)
+  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode, Map&lt;String, String&gt; mapIdChild)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode-map-string-string-mapidchild)
+  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode, Map&lt;String, Map&lt;String, String&gt;&gt; attributesMapChild)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode-map-string-map-string-string-attributesmapchild)
   * [void appendElement(Node parentNode, String nameElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-textcontext)
   * [void appendElement(Node parentNode, String nameElement, String idElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-idelement-string-textcontext)
-  * [void appendElement(Node parentNode, String nameElement, Map<String, String> attributesMap, String textContext)](#void-appendelementnode-parentnode-string-nameelement-map-string-string-attributesmap-string-textcontext)
-  * [void appendElementWithChild(Node parentNode, String nameElement, Map<String, String> mapChildNode)](#void-appendelementwithchildnode-parentnode-string-nameelement-map-string-string-mapchildnode)
+  * [void appendElement(Node parentNode, String nameElement, Map&lt;String, String&gt; attributesMap, String textContext)](#void-appendelementnode-parentnode-string-nameelement-map-string-string-attributesmap-string-textcontext)
+  * [void appendElementWithChild(Node parentNode, String nameElement, Map&lt;String, String&gt; mapChildNode)](#void-appendelementwithchildnode-parentnode-string-nameelement-map-string-string-mapchildnode)
   * [void deleteNode(String nameElement, String id)]()
   * [void deleteNode(Node node)]()
   * [void removeBlankLines()]()
@@ -892,21 +892,45 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 
 ### Reader
 
-#### `String getLogFilePath()`
+#### `List<Node> getNodeList(String nameElements)`
 > `throws JSXLockException`
 
-This method get the path of log file to work on.
+This method get a list of node elements.
 
 **Return:**  
-Return the string with the path of log file to work on.
+Return a list of node elements with the name specified.
+
+**Parameters:**
+* **nameElements**, name of elements to be get
 
 **Exceptions:**
 * **JSXLockException**, exception thrown if JSX-Lock_ failed
 
 > Example:
 > ```java
-> Jogger jogger = new Jogger();
-> String logFilePath = jogger.getLogFilePath();
+> JSX jsx = new JSX("path/to/file.xml");
+> ArrayList<Node> nodeList = jsx.getNodeList("cool");
+> ```
+
+#### `Map<String, Node> getIdNodeMap(String nameElements)`
+> `throws JSXLockException`
+
+This method get a map of node elements.
+
+**Return:**  
+Return a map of node elements with the name specified.
+The map key is the id of element.
+
+**Parameters:**
+* **nameElements**, name of elements to be get
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> ArrayList<Node> nodeList = jsx.getIdNodeMap("cool");
 > ```
 
 
