@@ -74,7 +74,7 @@ This construct set the XML document to work on.
   * [boolean isAutoFlush()](#boolean-isautoflush)
   * [void setAutoFlush(boolean autoFlush)](#void-setautoflushboolean-autoflush)
   * [boolean isValidating()](#boolean-isvalidating)
-  * [void setValidating(boolean validating)(#void-setvalidatingboolean-validating)
+  * [void setValidating(boolean validating)](#void-setvalidatingboolean-validating)
   * [boolean isNamespaceAware()](#boolean-isnamespaceaware)
   * [void setNamespaceAware(boolean namespaceAware)](#void-setnamespaceawareboolean-namespaceaware)
   * [boolean isFeatValidation()](#boolean-isfeatvalidation)
