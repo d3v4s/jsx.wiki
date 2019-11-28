@@ -108,6 +108,22 @@ This construct set the XML document to work on.
   * [void removeBlankLines()](#void-removeblanklines)
 
 * [**Reader**](#reader)
+  * [List<Node> getNodeList(String nameElements)](#listnode-getnodeliststring-nameelements)
+  * [Map<String, Node> getIdNodeMap(String nameElements)](#mapstring-node-getidnodemapstring-nameelements)
+  * [Node getNodeById(String nameElement, String idElement)](#node-getnodebyidstring-nameelement-string-idelement)
+  * [List<Node> getChildNodeList(Node parentNode)](#listnode-getchildnodelistnode-parentnode)
+  * [List<Node> getChildNodeList(Node parentNode, String nameElements)](#listnode-getchildnodelistnode-parentnode-string-nameelements)
+  * [Map<String, Node> getIdChildNodeMap(Node parentNode, String nameElement)](#mapstring-node-getidchildnodemapnode-parentnode-string-nameelement)
+
+* [**Lock**](#lock)
+  * [boolean tryLock()](#boolean-trylock)
+  * [void tryUnlock()](#void-tryunlock)
+  
+
+* [**Others](#others)
+  * [void flush()](#void-flush)
+  * [void autoflush()](#void-autoflush)
+  * [void loadDocument()](#void-loaddocument)
 
 ***
 
@@ -522,6 +538,35 @@ Feature `http://apache.org/xml/features/nonvalidating/load-external-dtd` used fo
 > jsx.setFeatLoadExtDTD(true);
 > ```
 
+#### `boolean isPrettyOutput()`
+
+This method check if the _prettyOutput_ is active.
+> Default _true_
+
+**Return:**  
+Return true if the _pretty output_ is active, false otherwise.
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.isPrettyOutput()) {
+>	//your code
+> }
+> ```
+
+#### `void setPrettyOutput(boolean prettyOutput)`
+
+This method can enable or disable the _prettyOutput_.
+
+**Parameters:**
+* **prettyOutput**, true for active it, false otherwise
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.setPrettyOutput(false);
+> ```
+
 #### `ReentrantLock getReentrantLock()`
 
 This method get the reentrant lock used for XML file.
@@ -552,7 +597,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 * **nameElement**, name of element to be added
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -572,7 +617,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 * **textContent**, text body of the the new element
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -592,7 +637,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 * **attributesMap**, map of attributes
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -614,7 +659,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 * **idElement**, id for element
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -636,7 +681,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 The key is the name of child element, the value is the text body
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -660,7 +705,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 The key is the name of child element, the value is the text body
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -688,7 +733,7 @@ The key is name of child element, the value is the text body
 The key is the name of child element, the value is the id
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -716,7 +761,7 @@ The key is name of child element, the value is the text body
 The key is name of child element, the value is the map with the attributes
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -746,7 +791,7 @@ Class `org.w3c.dom.Node`
 * **textContent**, text body of the the new element
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -770,7 +815,7 @@ Class `org.w3c.dom.Node`
 * **textContent**, text body of the the new element
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -794,7 +839,7 @@ Class `org.w3c.dom.Node`
 * **textContent**, text body of the the new element
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -820,7 +865,7 @@ Class `org.w3c.dom.Node`
 The key is name of child element, the value is the text body
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -843,7 +888,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 * **id**, id of element to be delete
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -862,7 +907,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 * **node**, node to be delete. Class `org.w3c.dom.Node`
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -879,7 +924,7 @@ When the operation is finished, the _autoflush_ is performed.
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -904,7 +949,7 @@ Return a list of node elements with the name specified.
 * **nameElements**, name of elements to be get
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -925,7 +970,7 @@ The map key is the id of element.
 * **nameElements**, name of elements to be get
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -946,7 +991,7 @@ Return a node with the name and id specified.
 * **idElement**, id of element to be get
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -967,7 +1012,7 @@ Return a child node list of the node specified
 Class `org.w3c.dom.Node`
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -990,7 +1035,7 @@ Class `org.w3c.dom.Node`
 * **nameElements**, name of child elements to be get
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -1014,7 +1059,7 @@ Class `org.w3c.dom.Node`
 * **idElement**, id of element to be get
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -1038,7 +1083,7 @@ Class `org.w3c.dom.Node`
 * **nameElements**, name of child elements to be get
 
 **Exceptions:**
-* **JSXLockException**, exception thrown if JSX-Lock_ failed
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
@@ -1051,70 +1096,95 @@ Class `org.w3c.dom.Node`
 
 ### Lock
 
+#### `boolean tryLock()`
+> `throws JSXLockException`
 
-
-
-
-
-
-
-#### `File getFile()`
-> `throws LogFileException`
-
-This method get the log file to work on.
+This method is used to implement _JSX-Lock_.  
+It check if _JSX-Lock_ is enable,
+then in this case try to lock the document using the class `java.util.concurrent.locks.ReentrantLock`.
+For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Return:**  
-Return the log file to work on.
+Return true if _JSX-Lock_ is disable or successfully locked, false otherwise.
 
 **Exceptions:**
-* **LogFileException**, exception thrown if an error is return while working on the log file
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
 > Example:
 > ```java
-> Jogger jogger = new Jogger();
-> File logFile = jogger.getFile();
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.tryLock()) {
+>	//your code
+>	jsx.tryUnlock();
+> }
 > ```
 
-#### `File getFileIfExists()`
-> `throws LogFileException`
+#### `void tryUnlock()`
 
-This method get the log file to work on, only if it exists.
-
-**Return:**  
-If the log file exists return it, otherwise return null.
-
-**Exceptions:**
-* **LogFileException**, exception thrown if an error is return while working on the log file
+This method is used to implement _JSX-Lock_.  
+It check if _JSX-Lock_ is enable,
+then in this case unlock the document using the class `java.util.concurrent.locks.ReentrantLock`.
+For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 > Example:
 > ```java
-> Jogger jogger = new Jogger();
-> File logFile = jogger.getFileIfExists();
+> JSX jsx = new JSX("path/to/file.xml");
+> if (jsx.tryLock()) {
+>	//your code
+>	jsx.tryUnlock();
+> }
 > ```
 
 ***
 
-### Protected
+### Others
 
-#### `boolean tryLock()`
-> `throws LockLogException`
+#### `void flush()`
+> `throws JSXLockException`
 
-This method is used to implement _Jogger-Lock_.  
-It check if _Jogger-Lock_ is enable,
-then in this case try to lock the file using the class `java.util.concurrent.locks.ReentrantLock`.
-For more info [Jogger-Lock](https://github.com/d3v4s/jogger/wiki/Jogger-Lock).
-
-**Return:**  
-Return true if _Jogger-Lock_ is disable or the lock is successful, false otherwise.
+This method save the XML document on the _filePath_ setted, and reload it.
+If _prettyOutput_ is active, then it remove blank lines and indent the XML code.
+The indentation is performed only if the _indentAmount_ is greater than 0.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Exceptions:**
-* **LockLogException**, exception thrown if the timeout for the lock expires
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
 
-#### `void tryUnlock()`
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.flush();
+> ```
 
-This method is used to implement _Jogger-Lock_.  
-It check if _Jogger-Lock_ is enable,
-then in this case unlock the file using the class `java.util.concurrent.locks.ReentrantLock`.
-For more info [Jogger-Lock](https://github.com/d3v4s/jogger/wiki/Jogger-Lock).
+#### `void autoflush()`
+> `throws JSXLockException`
+
+This method check if _autoflush_ is active, then
+if it is enable call `flush()` method.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.autoflush();
+> ```
+
+#### `void loadDocument()`
+> `throws JSXLockException`
+
+This method load the XML document from _filePath_ setted.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if _JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.loadDocument();
+> ```
 
 ***
