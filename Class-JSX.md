@@ -91,6 +91,21 @@ This construct set the XML document to work on.
   
 
 * [**Writer**](#writer)
+  * [void addElement(String nameElement)](#void-addelementstring-nameelement)
+  * [void addElement(String nameElement, String textContent)](#void-addelementstring-nameelement-string-textcontent)
+  * [void addElement(String nameElement, Map<String, String> attributesMap)](#void-addelementstring-nameelement-map-string-string-attributesmap)
+  * [void addElementWithId(String nameElement, String idElement)](#void-addelementwithidstring-nameelement-string-idelement)
+  * [void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode)
+  * [void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode)
+  * [void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode, Map<String, String> mapIdChild)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode-map-string-string-mapidchild)
+  * [void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode, Map<String, Map<String, String>> attributesMapChild)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode-map-string-map-string-string-attributesmapchild)
+  * [void appendElement(Node parentNode, String nameElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-textcontext)
+  * [void appendElement(Node parentNode, String nameElement, String idElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-idelement-string-textcontext)
+  * [void appendElement(Node parentNode, String nameElement, Map<String, String> attributesMap, String textContext)](#void-appendelementnode-parentnode-string-nameelement-map-string-string-attributesmap-string-textcontext)
+  * [void appendElementWithChild(Node parentNode, String nameElement, Map<String, String> mapChildNode)](#void-appendelementwithchildnode-parentnode-string-nameelement-map-string-string-mapchildnode)
+  * [void deleteNode(String nameElement, String id)]()
+  * [void deleteNode(Node node)]()
+  * [void removeBlankLines()]()
 
 * [**Reader**](#reader)
 
@@ -816,7 +831,9 @@ The key is name of child element, the value is the text body
 
 
 
+***
 
+### Reader
 
 
 
