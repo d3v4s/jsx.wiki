@@ -93,19 +93,19 @@ This construct set the XML document to work on.
 * [**Writer**](#writer)
   * [void addElement(String nameElement)](#void-addelementstring-nameelement)
   * [void addElement(String nameElement, String textContent)](#void-addelementstring-nameelement-string-textcontent)
-  * [void addElement(String nameElement, Map&lt;String, String&gt; attributesMap)](#void-addelementstring-nameelement-map-string-string-attributesmap)
+  * [void addElement(String nameElement, Map&lt;String, String&gt; attributesMap)](#void-addelementstring-nameelement-mapstring-string-attributesmap)
   * [void addElementWithId(String nameElement, String idElement)](#void-addelementwithidstring-nameelement-string-idelement)
-  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode)
-  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode)
-  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode, Map&lt;String, String&gt; mapIdChild)](#void-addelementwithchildstring-nameelement-string-idelement-map-string-string-mapchildnode-map-string-string-mapidchild)
-  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode, Map&lt;String, Map&lt;String, String&gt;&gt; attributesMapChild)](#void-addelementwithchildstring-nameelement-map-string-string-attributesmap-map-string-string-mapchildnode-map-string-map-string-string-attributesmapchild)
+  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-string-idelement-mapstring-string-mapchildnode)
+  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-mapstring-string-attributesmap-mapstring-string-mapchildnode)
+  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode, Map&lt;String, String&gt; mapIdChild)](#void-addelementwithchildstring-nameelement-string-idelement-mapstring-string-mapchildnode-mapstring-string-mapidchild)
+  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode, Map&lt;String, Map&lt;String, String&gt;&gt; attributesMapChild)](#void-addelementwithchildstring-nameelement-mapstring-string-attributesmap-mapstring-string-mapchildnode-mapstring-mapstring-string-attributesmapchild)
   * [void appendElement(Node parentNode, String nameElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-textcontext)
   * [void appendElement(Node parentNode, String nameElement, String idElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-idelement-string-textcontext)
-  * [void appendElement(Node parentNode, String nameElement, Map&lt;String, String&gt; attributesMap, String textContext)](#void-appendelementnode-parentnode-string-nameelement-map-string-string-attributesmap-string-textcontext)
-  * [void appendElementWithChild(Node parentNode, String nameElement, Map&lt;String, String&gt; mapChildNode)](#void-appendelementwithchildnode-parentnode-string-nameelement-map-string-string-mapchildnode)
-  * [void deleteNode(String nameElement, String id)]()
-  * [void deleteNode(Node node)]()
-  * [void removeBlankLines()]()
+  * [void appendElement(Node parentNode, String nameElement, Map&lt;String, String&gt; attributesMap, String textContext)](#void-appendelementnode-parentnode-string-nameelement-mapstring-string-attributesmap-string-textcontext)
+  * [void appendElementWithChild(Node parentNode, String nameElement, Map&lt;String, String&gt; mapChildNode)](#void-appendelementwithchildnode-parentnode-string-nameelement-mapstring-string-mapchildnode)
+  * [void deleteNode(String nameElement, String id)](#void-deletenodestring-nameelement-string-id)
+  * [void deleteNode(Node node)](#void-deletenodenode-node)
+  * [void removeBlankLines()](#void-removeblanklines)
 
 * [**Reader**](#reader)
 
@@ -930,8 +930,128 @@ The map key is the id of element.
 > Example:
 > ```java
 > JSX jsx = new JSX("path/to/file.xml");
-> ArrayList<Node> nodeList = jsx.getIdNodeMap("cool");
+> HashMap<String, Node> nodeMap = jsx.getIdNodeMap("cool");
 > ```
+
+#### `Node getNodeById(String nameElement, String idElement)`
+> `throws JSXLockException`
+
+This method get a node.
+
+**Return:**  
+Return a node with the name and id specified.
+
+**Parameters:**
+* **nameElements**, name of elements to be get
+* **idElement**, id of element to be get
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getNodeById("cool", "jsx");
+> ```
+
+#### `List<Node> getChildNodeList(Node parentNode)`
+> `throws JSXLockException`
+
+This method get a list of child nodes.
+
+**Return:**  
+Return a child node list of the node specified
+
+**Parameters:**
+* **parentNode**, parent node to be get the childs.
+Class `org.w3c.dom.Node`
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getNodeById("cool", "jsx");
+> ArrayList<Node> nodeList = jsx.getChildNodeList(node);
+> ```
+
+#### `List<Node> getChildNodeList(Node parentNode, String nameElements)`
+> `throws JSXLockException`
+
+This method get a list of child nodes with the name specified.
+
+**Return:**  
+Return a child node list with the name specified,
+
+**Parameters:**
+* **parentNode**, parent node to be get the childs.
+Class `org.w3c.dom.Node`
+* **nameElements**, name of child elements to be get
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getNodeById("cool", "jsx");
+> ArrayList<Node> nodeList = jsx.getChildNodeList(node, "child");
+> ```
+
+#### `Node getChildNodeById(Node parentNode, String nameElements, String idElement)`
+> `throws JSXLockException`
+
+This method get a child node.
+
+**Return:**  
+Return a child node with the name and id specified.
+
+**Parameters:**
+* **parentNode**, parent node to be get the childs.
+Class `org.w3c.dom.Node`
+* **nameElements**, name of child elements to be get
+* **idElement**, id of element to be get
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getNodeById("cool", "jsx");
+> Node childNode = jsx.getChildNodeById(node, "child", "id-child");
+> ```
+
+#### `Map<String, Node> getIdChildNodeMap(Node parentNode, String nameElement)`
+> `throws JSXLockException`
+
+This method get a map of child nodes.
+
+**Return:**  
+Return a map of child node elements with the name specified.
+The map key is the id of element.
+
+**Parameters:**
+* **parentNode**, parent node to be get the childs.
+Class `org.w3c.dom.Node`
+* **nameElements**, name of child elements to be get
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getNodeById("cool", "jsx");
+> HashMap<String, Node> nodeMap = jsx.getIdNodeMap(node, "child");
+> ```
+
+***
+
+### Lock
+
+
 
 
 
