@@ -526,24 +526,302 @@ Return the `java.util.concurrent.locks.ReentrantLock` object used for the lock.
 
 ### Writer
 
-#### `void writeLog(String write)`
-> `throws LockLogException`
+#### `void addElement(String nameElement)`
+> `throws JSXLockException`
 
-This method write the string passed, on the log.  
-Implement _Jogger-Lock_. For more info [Jogger-Lock](https://github.com/d3v4s/jogger/wiki/Jogger-Lock).
-
+This method add a element on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Parameters:**
-* **write**, string to be writer on log file
+* **nameElement**, name of element to be added
 
 **Exceptions:**
-* **LockLogException**, exception thrown if _Jogger-Lock_ failed
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
 
 > Example:
 > ```java
-> Jogger jogger = new Jogger();
-> jogger.writeLog("YEEEEEAAAAHH!!!");
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.addElement("new-element");
 > ```
+
+#### `void addElement(String nameElement, String textContent)`
+> `throws JSXLockException`
+
+This method add a element with text on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **nameElement**, name of element to be added
+* **textContent**, text body of the the new element
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.addElement("jsx", "Awesome!!!");
+> ```
+
+#### `void addElement(String nameElement, Map<String, String> attributesMap)`
+> `throws JSXLockException`
+
+This method add a element with attributes on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **nameElement**, name of element to be added
+* **attributesMap**, map of attributes
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, String> attrMap = new HashMap<String, String>();
+> attrMap.put("attribute", "value");
+> jsx.addElement("new-element", attrMap);
+> ```
+
+#### `void addElementWithId(String nameElement, String idElement)`
+> `throws JSXLockException`
+
+This method add a element with the id attribute on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **nameElement**, name of element to be added
+* **idElement**, id for element
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> jsx.addElementWithId("new-element", "jsx-element");
+> ```
+
+#### `void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode)`
+> `throws JSXLockException`
+
+This method add a element with the id attribute and child elements on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **nameElement**, name of element to be added
+* **idElement**, id for element
+* **mapChildNode**, map of child node for new element.
+The key is the name of child element, the value is the text body
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, String> childs = new HashMap<String, String>();
+> childs.put("jsx", "cool");
+> jsx.addElementWithChild("new-element", "jsx-element", childs);
+> ```
+
+#### `void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode)`
+> `throws JSXLockException`
+
+This method add a element with attributes and child elements on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **nameElement**, name of element to be added
+* **attributesMap**, map of attributes
+* **mapChildNode**, map of child node for new element.
+The key is the name of child element, the value is the text body
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, String> attrMap = new HashMap<String, String>();
+> HashMap<String, String> childs = new HashMap<String, String>();
+> attrMap.put("attr", "val");
+> childs.put("jsx", "cool");
+> jsx.addElementWithChild("new-element", attrMap, childs);
+> ```
+
+#### `void addElementWithChild(String nameElement, String idElement, Map<String, String> mapChildNode, Map<String, String> mapIdChild)`
+> `throws JSXLockException`
+
+This method add a element with the id attribute and child elements with id on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **nameElement**, name of element to be added
+* **idElement**, id for element
+* **mapChildNode**, map of child node for new element.
+The key is name of child element, the value is the text body
+* **mapIdChild**, map of id for child.
+The key is the name of child element, the value is the id
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, String> childs = new HashMap<String, String>();
+> HashMap<String, String> idChilds = new HashMap<String, String>();
+> childs.put("jsx", "cool");
+> idChilds.put("jsx", "jsx-id");
+> jsx.addElementWithChild("new-element", "jsx-element", childs, idChilds);
+> ```
+
+#### `void addElementWithChild(String nameElement, Map<String, String> attributesMap, Map<String, String> mapChildNode, Map<String, Map<String, String>> attributesMapChild)`
+> `throws JSXLockException`
+
+This method add a element and child elements, with attributes, on document.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **nameElement**, name of element to be added
+* **attributesMap**, map of attributes
+* **mapChildNode**, map of child node for new element.
+The key is name of child element, the value is the text body
+* **attributesMapChild**, bidimensional map for attributes of childs.
+The key is name of child element, the value is the map with the attributes
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, String> attrMap = new HashMap<String, String>();
+> HashMap<String, String> childs = new HashMap<String, String>();
+> HashMap<String, HashMap<String, String>> attrChildsMap = new HashMap<String, HashMap<String, String>>();
+> HashMap<String, String> attr = new HashMap<String, String>();
+> attrMap.put("attr-element", "val");
+> childs.put("jsx", "cool");
+> attr.put("attr-child", "val");
+> attrChildsMap.put("jsx", attr);
+> jsx.addElementWithChild("new-element", attrMap, childs, attrChildsMap);
+> ```
+
+#### `void appendElement(Node parentNode, String nameElement, String textContext)`
+> `throws JSXLockException`
+
+This method append new element on parent node.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **parentNode**, parent to node to be append the new element.
+Class `org.w3c.dom.Node`
+* **nameElement**, name of element to be added
+* **textContent**, text body of the the new element
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getElementById("element", "jsx");
+> jsx.appendElement(node, "time", "420");
+> ```
+
+#### `void appendElement(Node parentNode, String nameElement, String idElement, String textContext)`
+> `throws JSXLockException`
+
+This method append new element on parent node.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **parentNode**, parent to node to be append the new element.
+Class `org.w3c.dom.Node`
+* **nameElement**, name of element to be added
+* **idElement**, id for element
+* **textContent**, text body of the the new element
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> Node node = jsx.getElementById("element", "jsx");
+> jsx.appendElement(node, "time", "time-element", "420");
+> ```
+
+#### `void appendElement(Node parentNode, String nameElement, Map<String, String> attributesMap, String textContext)`
+> `throws JSXLockException`
+
+This method append new element on parent node.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **parentNode**, parent to node to be append the new element.
+Class `org.w3c.dom.Node`
+* **nameElement**, name of element to be added
+* **attributesMap**, map of attributes
+* **textContent**, text body of the the new element
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, String> attrMap = new HashMap<String, String>();
+> Node node = jsx.getElementById("element", "jsx");
+> attrMap.put("need", "beer");
+> jsx.appendElement(node, "new-element", attrMap, "YEEEEEAAAAAHHHH!!!");
+> ```
+
+#### `void appendElementWithChild(Node parentNode, String nameElement, Map<String, String> mapChildNode)`
+> `throws JSXLockException`
+
+This method append new element on parent node.  
+Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
+
+**Parameters:**
+* **parentNode**, parent to node to be append the new element.
+Class `org.w3c.dom.Node`
+* **nameElement**, name of element to be added
+* **mapChildNode**, map of child node for new element.
+The key is name of child element, the value is the text body
+
+**Exceptions:**
+* **JSXLockException**, exception thrown if JSX-Lock_ failed
+
+> Example:
+> ```java
+> JSX jsx = new JSX("path/to/file.xml");
+> HashMap<String, String> childs = new HashMap<String, String>();
+> Node node = jsx.getElementById("element", "jsx");
+> childs.put("time", "hacking");
+> jsx.appendElement(node, "new-element", childs);
+> ```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### `String getLogFilePath()`
 > `throws LogFileException`
