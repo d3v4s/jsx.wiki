@@ -406,7 +406,7 @@ Return true if the feature validation is active, false otherwise.
 #### `void setFeatValidation(boolean featValidation)`
 
 This method can enable or disable the feature validation.  
-Feature _http://xml.org/sax/features/validation_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
+Feature `http://xml.org/sax/features/validation` used for `javax.xml.parsers.DocumentBuilderFactory` object.
 
 **Parameters:**
 * **featValidation**, true for active it, false otherwise
@@ -436,7 +436,7 @@ Return true if feature namespaces is active, false otherwise.
 #### `void setFeatNamespaces(boolean featNamespaces)`
 
 This method can enable or disable the feature namespaces.  
-Feature _http://xml.org/sax/features/namespaces_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
+Feature `http://xml.org/sax/features/namespaces` used for `javax.xml.parsers.DocumentBuilderFactory` object.
 
 **Parameters:**
 * **featNamespaces**, true for active it, false otherwise
@@ -466,7 +466,7 @@ Return true if the feature load DTD gramm is active, false otherwise.
 #### `void setFeatLoadDTDGramm(boolean featLoadDTDGramm)`
 
 This method can enable or disable the feature load DTD gramm.  
-Feature _http://apache.org/xml/features/nonvalidating/load-dtd-grammar_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
+Feature `http://apache.org/xml/features/nonvalidating/load-dtd-grammar` used for `javax.xml.parsers.DocumentBuilderFactory` object.
 
 **Parameters:**
 * **featLoadDTDGramm**, true for active it, false otherwise
@@ -496,7 +496,7 @@ Return true if the feature load ext DTD is active, false otherwise.
 #### `void setFeatLoadExtDTD(boolean featLoadExtDTD)`
 
 This method can enable or disable the feature load ext DTD.  
-Feature _http://apache.org/xml/features/nonvalidating/load-external-dtd_ used for `javax.xml.parsers.DocumentBuilderFactory` object.
+Feature `http://apache.org/xml/features/nonvalidating/load-external-dtd` used for `javax.xml.parsers.DocumentBuilderFactory` object.
 
 **Parameters:**
 * **validating**, true for active it, false otherwise
