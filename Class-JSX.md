@@ -57,7 +57,7 @@ This construct set the XML document to work on.
 * [**Static**](#static)
   * [Document createDocument(String pathFile](#document-createdocumentstring-pathfile)
   * [Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)](#document-createdocumentstring-pathfile-boolean-validating-boolean-namespaceaware-boolean-featvalidation-boolean-featnamespaces-boolean-featloaddtdgramm-boolean-featloadextdtd)
-  * [int getGreatId(Set&lt;String&gt; idSet)](#int-getgreatidset-string-idset)
+  * [int getGreatId(Set&lt;String&gt; idSet)](#int-getgreatidsetstring-idset)
   * [void removeBlankLines(Document document)](#void-removeblanklinesdocument-document)
 
 ***
