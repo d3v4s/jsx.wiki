@@ -3,7 +3,7 @@
 JSX-Lock is the implementation of `java.util.concurrent.locks.ReentrantLock` class,
 on the JSX library.  
 With this feature you can lock the log file automatically or implement your lock with
-the override of methods `tryLock()` and `tryUnlock()` of [JSX](https://github.com/d3v4s/jsx/wiki/Class-JSX) class.
+the override of methods `tryLock()` and `tryUnlock()` of [JSX](Class-JSX) class.
 
 ## Use it
 
@@ -12,7 +12,7 @@ of the class [JSX](https://github.com/d3v4s/jsx/wiki/Class-JSX).
 Automatically the write and read methods, check if the XML file is
 locked, and if the file is free then lock it and start with the operation.
 
-The method `tryLock()` throws the [JSXLockException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxlockexception),
+The method `tryLock()` throws the [JSXLockException](Exceptions#jsxlockexception),
 if the timeout expire.
 
 > Example:

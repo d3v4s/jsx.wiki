@@ -1,12 +1,12 @@
-# [Home](https://github.com/d3v4s/jsx/wiki)
+# [Home](Home)
 
-## [Classes](https://github.com/d3v4s/jsx/wiki/Classes)
+## [Classes](Classes)
 * [JSX](https://github.com/d3v4s/jsx/wiki/Class-JSX)
 
-## [Exceptions](https://github.com/d3v4s/jsx/wiki/Exceptions)
-* [JSXException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxexception)
-* [JSXLockException](https://github.com/d3v4s/jsx/wiki/Exceptions#jsxlockexception)
-* [XMLException](https://github.com/d3v4s/jsx/wiki/Exceptions#xmlexception)
+## [Exceptions](Exceptions)
+* [JSXException](Exceptions#jsxexception)
+* [JSXLockException](Exceptions#jsxlockexception)
+* [XMLException](Exceptions#xmlexception)
 
 ## Feature
-* [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock)
+* [JSX-Lock](JSX-Lock)

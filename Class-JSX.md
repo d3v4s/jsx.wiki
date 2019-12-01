@@ -5,12 +5,83 @@
 
 JSX is the principal class to manage the XML file.  
 
-## Constructs
-* [JSX()](#jsx-1)
-* [JSX(String filePath)](#jsxstring-filepath)
-* [JSX(Document document)](#jsxdocument-document)
+* [Constructs](#constructs)
+  * [JSX()](#jsx-1)
+  * [JSX(String filePath)](#jsxstring-filepath)
+  * [JSX(Document document)](#jsxdocument-document)
+
+* [Methods](#methods)
+
+  * [**Static**](#static)
+    * [Document createDocument(String pathFile](#document-createdocumentstring-pathfile)
+    * [Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)](#document-createdocumentstring-pathfile-boolean-validating-boolean-namespaceaware-boolean-featvalidation-boolean-featnamespaces-boolean-featloaddtdgramm-boolean-featloadextdtd)
+    * [int getGreatId(Set&lt;String&gt; idSet)](#int-getgreatidsetstring-idset)
+    * [void removeBlankLines(Document document)](#void-removeblanklinesdocument-document)
+
+  * [**Get and Set**](#get-and-set)
+    * [String getFilePath()](#string-getfilepath)
+    * [void setFilePath(String filePath)](#void-setfilepathstring-filepath)
+    * [Document getDocument()](#document-getdocument)
+    * [void setDocument(Document document)](#void-setdocumentdocument-document)
+    * [boolean isLock()](#boolean-islock)
+    * [void setLock(boolean lock)](#void-setlockboolean-lock)
+    * [int getIndentAmount()](#int-getgreatid-set-string-idset)
+    * [void setIndentAmount(int indentAmount) ](#void-setindentamountint-indentamount)
+    * [boolean isAutoFlush()](#boolean-isautoflush)
+    * [void setAutoFlush(boolean autoFlush)](#void-setautoflushboolean-autoflush)
+    * [boolean isValidating()](#boolean-isvalidating)
+    * [void setValidating(boolean validating)](#void-setvalidatingboolean-validating)
+    * [boolean isNamespaceAware()](#boolean-isnamespaceaware)
+    * [void setNamespaceAware(boolean namespaceAware)](#void-setnamespaceawareboolean-namespaceaware)
+    * [boolean isFeatValidation()](#boolean-isfeatvalidation)
+    * [void setFeatValidation(boolean featValidation)](#void-setfeatvalidationboolean-featvalidation)
+    * [boolean isLock()](#boolean-islock)
+    * [void setLock(boolean lock)](#void-setlockboolean-lock)
+    * [boolean isFeatNamespaces()](#boolean-isfeatnamespaces)
+    * [void setFeatNamespaces(boolean featNamespaces)](#void-setfeatnamespacesboolean-featnamespaces)
+    * [boolean isFeatLoadDTDGramm()](#boolean-isfeatloaddtdgramm)
+    * [void setFeatLoadDTDGramm(boolean featLoadDTDGramm)](#void-setfeatloaddtdgrammboolean-featloaddtdgramm)
+    * [boolean isFeatLoadExtDTD()](#boolean-isfeatloaddtdgramm)
+    * [void setFeatLoadExtDTD(boolean featLoadExtDTD)](#void-setfeatloadextdtdboolean-featloadextdtd)
+    * [ReentrantLock getReentrantLock()](#reentrantlock-getreentrantlock)
+
+  * [**Writer**](#writer)
+    * [void addElement(String nameElement)](#void-addelementstring-nameelement)
+    * [void addElement(String nameElement, String textContent)](#void-addelementstring-nameelement-string-textcontent)
+    * [void addElement(String nameElement, Map&lt;String, String&gt; attributesMap)](#void-addelementstring-nameelement-mapstring-string-attributesmap)
+    * [void addElementWithId(String nameElement, String idElement)](#void-addelementwithidstring-nameelement-string-idelement)
+    * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-string-idelement-mapstring-string-mapchildnode)
+    * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-mapstring-string-attributesmap-mapstring-string-mapchildnode)
+    * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode, Map&lt;String, String&gt; mapIdChild)](#void-addelementwithchildstring-nameelement-string-idelement-mapstring-string-mapchildnode-mapstring-string-mapidchild)
+    * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode, Map&lt;String, Map&lt;String, String&gt;&gt; attributesMapChild)](#void-addelementwithchildstring-nameelement-mapstring-string-attributesmap-mapstring-string-mapchildnode-mapstring-mapstring-string-attributesmapchild)
+    * [void appendElement(Node parentNode, String nameElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-textcontext)
+    * [void appendElement(Node parentNode, String nameElement, String idElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-idelement-string-textcontext)
+    * [void appendElement(Node parentNode, String nameElement, Map&lt;String, String&gt; attributesMap, String textContext)](#void-appendelementnode-parentnode-string-nameelement-mapstring-string-attributesmap-string-textcontext)
+    * [void appendElementWithChild(Node parentNode, String nameElement, Map&lt;String, String&gt; mapChildNode)](#void-appendelementwithchildnode-parentnode-string-nameelement-mapstring-string-mapchildnode)
+    * [void deleteNode(String nameElement, String id)](#void-deletenodestring-nameelement-string-id)
+    * [void deleteNode(Node node)](#void-deletenodenode-node)
+    * [void removeBlankLines()](#void-removeblanklines)
+
+  * [**Reader**](#reader)
+    * [List&lt;Node&gt; getNodeList(String nameElements)](#listnode-getnodeliststring-nameelements)
+    * [Map&lt;String, Node&gt; getIdNodeMap(String nameElements)](#mapstring-node-getidnodemapstring-nameelements)
+    * [Node getNodeById(String nameElement, String idElement)](#node-getnodebyidstring-nameelement-string-idelement)
+    * [List&lt;Node&gt; getChildNodeList(Node parentNode)](#listnode-getchildnodelistnode-parentnode)
+    * [List&lt;Node&gt; getChildNodeList(Node parentNode, String nameElements)](#listnode-getchildnodelistnode-parentnode-string-nameelements)
+    * [Map&lt;String, Node&gt; getIdChildNodeMap(Node parentNode, String nameElement)](#mapstring-node-getidchildnodemapnode-parentnode-string-nameelement)
+
+  * [**Lock**](#lock)
+    * [boolean tryLock()](#boolean-trylock)
+    * [void tryUnlock()](#void-tryunlock)
+
+  * [**Others](#others)
+    * [void flush()](#void-flush)
+    * [void autoflush()](#void-autoflush)
+    * [void loadDocument()](#void-loaddocument)
 
 ***
+
+## Constructs
 
 ### `JSX()`
 
@@ -53,79 +124,6 @@ This construct set the XML document to work on.
 ***
 
 ## Methods
-
-* [**Static**](#static)
-  * [Document createDocument(String pathFile](#document-createdocumentstring-pathfile)
-  * [Document createDocument(String pathFile, boolean validating, boolean namespaceAware, boolean featValidation, boolean featNamespaces, boolean featLoadDTDGramm, boolean featLoadExtDTD)](#document-createdocumentstring-pathfile-boolean-validating-boolean-namespaceaware-boolean-featvalidation-boolean-featnamespaces-boolean-featloaddtdgramm-boolean-featloadextdtd)
-  * [int getGreatId(Set&lt;String&gt; idSet)](#int-getgreatidsetstring-idset)
-  * [void removeBlankLines(Document document)](#void-removeblanklinesdocument-document)
-
-***
-
-* [**Get and Set**](#get-and-set)
-  * [String getFilePath()](#string-getfilepath)
-  * [void setFilePath(String filePath)](#void-setfilepathstring-filepath)
-  * [Document getDocument()](#document-getdocument)
-  * [void setDocument(Document document)](#void-setdocumentdocument-document)
-  * [boolean isLock()](#boolean-islock)
-  * [void setLock(boolean lock)](#void-setlockboolean-lock)
-  * [int getIndentAmount()](#int-getgreatid-set-string-idset)
-  * [void setIndentAmount(int indentAmount) ](#void-setindentamountint-indentamount)
-  * [boolean isAutoFlush()](#boolean-isautoflush)
-  * [void setAutoFlush(boolean autoFlush)](#void-setautoflushboolean-autoflush)
-  * [boolean isValidating()](#boolean-isvalidating)
-  * [void setValidating(boolean validating)](#void-setvalidatingboolean-validating)
-  * [boolean isNamespaceAware()](#boolean-isnamespaceaware)
-  * [void setNamespaceAware(boolean namespaceAware)](#void-setnamespaceawareboolean-namespaceaware)
-  * [boolean isFeatValidation()](#boolean-isfeatvalidation)
-  * [void setFeatValidation(boolean featValidation)](#void-setfeatvalidationboolean-featvalidation)
-  * [boolean isLock()](#boolean-islock)
-  * [void setLock(boolean lock)](#void-setlockboolean-lock)
-  * [boolean isFeatNamespaces()](#boolean-isfeatnamespaces)
-  * [void setFeatNamespaces(boolean featNamespaces)](#void-setfeatnamespacesboolean-featnamespaces)
-  * [boolean isFeatLoadDTDGramm()](#boolean-isfeatloaddtdgramm)
-  * [void setFeatLoadDTDGramm(boolean featLoadDTDGramm)](#void-setfeatloaddtdgrammboolean-featloaddtdgramm)
-  * [boolean isFeatLoadExtDTD()](#boolean-isfeatloaddtdgramm)
-  * [void setFeatLoadExtDTD(boolean featLoadExtDTD)](#void-setfeatloadextdtdboolean-featloadextdtd)
-  * [ReentrantLock getReentrantLock()](#reentrantlock-getreentrantlock)
-  
-
-* [**Writer**](#writer)
-  * [void addElement(String nameElement)](#void-addelementstring-nameelement)
-  * [void addElement(String nameElement, String textContent)](#void-addelementstring-nameelement-string-textcontent)
-  * [void addElement(String nameElement, Map&lt;String, String&gt; attributesMap)](#void-addelementstring-nameelement-mapstring-string-attributesmap)
-  * [void addElementWithId(String nameElement, String idElement)](#void-addelementwithidstring-nameelement-string-idelement)
-  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-string-idelement-mapstring-string-mapchildnode)
-  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode)](#void-addelementwithchildstring-nameelement-mapstring-string-attributesmap-mapstring-string-mapchildnode)
-  * [void addElementWithChild(String nameElement, String idElement, Map&lt;String, String&gt; mapChildNode, Map&lt;String, String&gt; mapIdChild)](#void-addelementwithchildstring-nameelement-string-idelement-mapstring-string-mapchildnode-mapstring-string-mapidchild)
-  * [void addElementWithChild(String nameElement, Map&lt;String, String&gt; attributesMap, Map&lt;String, String&gt; mapChildNode, Map&lt;String, Map&lt;String, String&gt;&gt; attributesMapChild)](#void-addelementwithchildstring-nameelement-mapstring-string-attributesmap-mapstring-string-mapchildnode-mapstring-mapstring-string-attributesmapchild)
-  * [void appendElement(Node parentNode, String nameElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-textcontext)
-  * [void appendElement(Node parentNode, String nameElement, String idElement, String textContext)](#void-appendelementnode-parentnode-string-nameelement-string-idelement-string-textcontext)
-  * [void appendElement(Node parentNode, String nameElement, Map&lt;String, String&gt; attributesMap, String textContext)](#void-appendelementnode-parentnode-string-nameelement-mapstring-string-attributesmap-string-textcontext)
-  * [void appendElementWithChild(Node parentNode, String nameElement, Map&lt;String, String&gt; mapChildNode)](#void-appendelementwithchildnode-parentnode-string-nameelement-mapstring-string-mapchildnode)
-  * [void deleteNode(String nameElement, String id)](#void-deletenodestring-nameelement-string-id)
-  * [void deleteNode(Node node)](#void-deletenodenode-node)
-  * [void removeBlankLines()](#void-removeblanklines)
-
-* [**Reader**](#reader)
-  * [List<Node> getNodeList(String nameElements)](#listnode-getnodeliststring-nameelements)
-  * [Map<String, Node> getIdNodeMap(String nameElements)](#mapstring-node-getidnodemapstring-nameelements)
-  * [Node getNodeById(String nameElement, String idElement)](#node-getnodebyidstring-nameelement-string-idelement)
-  * [List<Node> getChildNodeList(Node parentNode)](#listnode-getchildnodelistnode-parentnode)
-  * [List<Node> getChildNodeList(Node parentNode, String nameElements)](#listnode-getchildnodelistnode-parentnode-string-nameelements)
-  * [Map<String, Node> getIdChildNodeMap(Node parentNode, String nameElement)](#mapstring-node-getidchildnodemapnode-parentnode-string-nameelement)
-
-* [**Lock**](#lock)
-  * [boolean tryLock()](#boolean-trylock)
-  * [void tryUnlock()](#void-tryunlock)
-  
-
-* [**Others](#others)
-  * [void flush()](#void-flush)
-  * [void autoflush()](#void-autoflush)
-  * [void loadDocument()](#void-loaddocument)
-
-***
 
 ### Static
 
