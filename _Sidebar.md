@@ -10,3 +10,8 @@
 
 ## Feature
 * [JSX-Lock](JSX-Lock)
+
+***
+
+# Downloads
+* [Releases](https://github.com/d3v4s/jsx/releases)
