@@ -917,8 +917,7 @@ Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki
 #### `void removeBlankLines()`
 > `throws JSXLockException`
 
-This method remove the blankLines from XML document.
-When the operation is finished, the _autoflush_ is performed.  
+This method remove the blankLines from XML document.  
 Implement _JSX-Lock_. For more info [JSX-Lock](https://github.com/d3v4s/jsx/wiki/JSX-Lock).
 
 **Exceptions:**
